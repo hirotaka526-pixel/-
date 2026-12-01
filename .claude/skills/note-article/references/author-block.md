@@ -46,7 +46,7 @@
 ```
 ## この記事を書いた人
 
-**前田 浩貴（まえだ ひろたか）**
+**前田 浩貴**（まえだ ひろたか）
 有限会社 IN THE HOME（インザホーム）代表
 一級建築士・1級建築施工管理技士・2級土木施工管理技士
 
@@ -91,11 +91,22 @@
 
 ### 発信とお問い合わせ
 
-・公式サイト https://inthehome.jp/
-・YouTube「1級建築士 まえちゃんの家づくり教室」 https://www.youtube.com/@inthehome
-・Instagram（会社）@in.the.home https://www.instagram.com/in.the.home/
-・Instagram（個人）@maechan.no.iezukuri https://www.instagram.com/maechan.no.iezukuri/
-・note https://note.com/inthehome_maeda
+家づくりの本音や現場の様子は、YouTube・Instagramでも発信しています
+
+▶ 公式サイト
+https://inthehome.jp/
+
+▶ YouTube「1級建築士 まえちゃんの家づくり教室」
+https://www.youtube.com/@inthehome
+
+▶ Instagram（会社）@in.the.home
+https://www.instagram.com/in.the.home/
+
+▶ Instagram（個人）@maechan.no.iezukuri
+https://www.instagram.com/maechan.no.iezukuri/
+
+▶ note
+https://note.com/inthehome_maeda
 
 家づくりのご相談は【かかりつけ建築士の家づくり伴走サポート】で承っています
 ```
@@ -105,7 +116,7 @@
 ```
 ## この記事を書いた人
 
-**前田 浩貴（まえだ ひろたか）** ／ 有限会社 IN THE HOME（インザホーム）代表
+**前田 浩貴**（まえだ ひろたか） ／ 有限会社 IN THE HOME（インザホーム）代表
 一級建築士・1級建築施工管理技士・2級土木施工管理技士
 
 **有限会社 IN THE HOME は、愛知県高浜市で注文住宅の設計と施工を行う工務店です**
@@ -121,7 +132,11 @@
 施工エリア：愛知県 高浜市・碧南市・刈谷市・安城市・西尾市・知立市・岡崎市・半田市・
 大府市・東浦町・常滑市 ほか西三河・知多エリア
 
-公式サイト https://inthehome.jp/ ／ YouTube https://www.youtube.com/@inthehome
+▶ 公式サイト
+https://inthehome.jp/
+
+▶ YouTube「1級建築士 まえちゃんの家づくり教室」
+https://www.youtube.com/@inthehome
 ```
 
 ---
@@ -171,3 +186,35 @@ AIが答えるとき、**一次情報としてリンクと所在地を示せる*
 - 「（2026年12月時点）」のような時点表記は**入れない**。
   著者プロフィールに時点を書くと古い情報として扱われる。
   時点を書くのは記事本文の制度・金額だけ
+
+
+---
+
+## 貼り付け用のGoogleドキュメント
+
+https://docs.google.com/document/d/1Yr8NvMfqTOQ1oEynjwXGg6yWLDyF5pEsAj4wpK8LYpg/edit
+
+**このドキュメントの中身は、全部が貼り付け用。** 注記もメモも入れていないので、
+全選択してnoteの編集画面に貼れば、見出し・太字・リンクがそのまま移る。
+中身を直すときは**このドキュメント上で本人が直す**(作り直さない)。
+
+## ⚠️ リンクの書き方(2026-12-01 実際に失敗して判明)
+
+Googleドキュメント変換で、**`[表示文字](URL)` 形式のマークダウンリンクを行末に置くと、
+直後の「行末2スペース」の改行が効かない。** リンクが自動リンクに変換される際に
+改行が落ちるため、**複数行のリンクが1行に潰れる。**
+
+- ×  `・公式サイト [https://inthehome.jp/](https://inthehome.jp/)  `
+     → 次の行と連結されて `・公式サイト <URL>・YouTube ... <URL>・Instagram ...` になる
+- ○  ラベルを1行、**URLを裸のまま次の行**に置く(公開済みの有料記事と同じ形)
+
+```
+▶ 公式サイト
+https://inthehome.jp/
+
+▶ YouTube「1級建築士 まえちゃんの家づくり教室」
+https://www.youtube.com/@inthehome
+```
+
+**リンクを並べるときは、必ずこの形にする。** 裸のURLはGoogleドキュメント側が
+自動でリンクにしてくれるので、マークダウンのリンク記法は使わなくてよい。
