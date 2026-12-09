@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>契約前の見積り診断</title>
+<meta name="claude:search" content="住宅会社2社の見積りを一級建築士が比較し、本命の間取りも確認する家づくりサポートのランディングページ。青焼き図面のような濃紺の帯に、蛍光ペンと赤ペンで確認箇所を示した2枚の見積書のイラストが並ぶ。サポート内容、お渡しする資料、料金表、サポート期間、LINEでのお申込みの流れを掲載。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: 契約前で不安なご夫婦に、落ち着いて頼れる専門家の声
+   IDEA   建築士の机の上 — 青焼き図面の上に2社の見積書を並べ、蛍光ペンと赤ペンでチェックした比較作業そのもの
+   PICTURE 2枚の見積書。「別途」「一式」に蛍光マーカー、差額400万円に赤丸
+   COLOUR 白地、青焼きの濃紺 #17406b の帯、蛍光イエロー #ffe14d、赤ペン #e5423a、申込みはLINEグリーン
+   TYPE   Zen Kaku Gothic New 900/700 + Noto Sans JP
+   LAYOUT PC: 上に見出しとCTA、下に2枚の見積書を横並び。スマホ: 見出し→見積書→CTA */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a26);--ink:light-dark(#18222d,#e8eef4);--mute:light-dark(#566270,#a8b5c2);
+--blue:light-dark(#17406b,#123352);--blue2:light-dark(#eaf1f8,#16283b);--line:light-dark(#d9e1ea,#2a3b4e);
+--paper:#ffffff;--pink:#ffe14d;--red:#e5423a;--green:#06c755;--card:light-dark(#ffffff,#15222f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.3;letter-spacing:.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:900}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 .9em}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+mark{background:linear-gradient(transparent 55%,var(--pink) 55%);color:inherit;padding:0 .1em}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) mark{background:linear-gradient(transparent 55%,#6b5a00 55%)}}
+:root[data-theme=dark] mark{background:linear-gradient(transparent 55%,#6b5a00 55%)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo small{display:block;font-size:12px;font-weight:500;color:var(--mute);line-height:1.2}
+nav ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;font-size:14px}
+nav ul a{color:var(--ink);text-decoration:none}nav ul a:hover{color:var(--red)}
+@media(max-width:860px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;border-radius:999px;background:var(--green);color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 4px 0 #04963f;transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 #04963f}
+.btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.btn.sm{min-height:44px;padding:8px 18px;font-size:14px}
+.btn svg{width:22px;height:22px;flex:none}
+.ghost{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.hero .wrap{position:relative}
+.kicker{display:inline-block;background:#fff;color:var(--blue);font-weight:700;font-size:14px;padding:4px 14px;border-radius:4px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.4vw,60px);font-weight:900;line-height:1.2;margin-bottom:18px}
+.hero h1 span{display:inline-block}
+.quote{font-size:clamp(17px,2vw,21px);font-weight:700;margin-bottom:8px}
+.lead{max-width:40em;color:#d7e3ef;margin-bottom:26px}
+.cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.cta .ghost{color:#fff}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(10px,2vw,24px);margin-top:clamp(34px,5vw,56px);padding:0 clamp(0px,2vw,30px);align-items:end}
+.sheet{background:var(--paper);color:#18222d;border-radius:6px 6px 0 0;padding:20px clamp(14px,2.4vw,26px) 26px;box-shadow:0 -2px 0 rgba(0,0,0,.08),0 18px 40px rgba(0,0,0,.28);font-size:14px;position:relative}
+.sheet:first-child{transform:rotate(-1.2deg);transform-origin:bottom right}
+.sheet:last-child{transform:rotate(1deg);transform-origin:bottom left}
+.sheet header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #18222d;padding-bottom:8px;margin-bottom:6px}
+.sheet header b{font-family:"Zen Kaku Gothic New";font-size:18px}
+.sheet header span{font-size:13px;color:#566270}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet td{padding:7px 0;border-bottom:1px dashed #cfd7e0;vertical-align:top}
+.sheet td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sheet .hl{background:linear-gradient(transparent 50%,var(--pink) 50%);font-weight:700}
+.sheet tr.total td{border-bottom:0;border-top:2px solid #18222d;font-weight:700;font-size:17px;padding-top:10px}
+.note{position:absolute;font-family:"Zen Kaku Gothic New";font-weight:700;color:var(--red);font-size:13px;line-height:1.35;background:#fff;padding:3px 8px;border:2px solid var(--red);border-radius:6px;white-space:nowrap}
+.n1{top:-16px;right:12px;transform:rotate(3deg)}
+.n2{top:-16px;left:12px;transform:rotate(-3deg)}
+.diff{align-self:center;transform:rotate(-4deg);z-index:2;background:var(--red);color:#fff;border-radius:50%;width:clamp(96px,12vw,128px);aspect-ratio:1;display:grid;place-content:center;text-align:center;font-family:"Zen Kaku Gothic New";font-weight:900;line-height:1.15;box-shadow:0 8px 18px rgba(0,0,0,.25);border:3px solid #fff}
+.diff small{font-size:12px;font-weight:700}.diff b{font-size:clamp(22px,2.8vw,30px)}
+.imgnote{position:relative;text-align:right;font-size:13px;color:#b9cde0;margin:8px 0 0;padding-bottom:10px}
+@media(max-width:600px){.desk{grid-template-columns:1fr;gap:26px;padding:0}.sheet:first-child,.sheet:last-child{transform:none;border-radius:6px}.diff{margin:-6px auto}.desk{display:flex;flex-direction:column;align-items:stretch}.hero .cta{margin-top:4px}}
+
+/* worries */
+.worry{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px;padding:0;list-style:none}
+.worry li{background:var(--blue2);border-radius:14px;padding:22px 22px 22px 60px;position:relative;font-weight:500}
+.worry li::before{content:"";position:absolute;left:20px;top:24px;width:24px;height:24px;border-radius:6px;border:2px solid var(--blue);background:var(--card)}
+.worry li::after{content:"";position:absolute;left:27px;top:27px;width:9px;height:15px;border:solid var(--red);border-width:0 3px 3px 0;transform:rotate(45deg)}
+
+/* view */
+.view{background:var(--blue2)}
+.view .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.big{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:clamp(22px,2.8vw,30px);line-height:1.55;margin:18px 0 22px}
+.prof{background:var(--card);border-radius:18px;padding:28px;border:1px solid var(--line)}
+.prof dl{margin:16px 0 0;display:grid;gap:12px}
+.prof dt{font-size:13px;color:var(--mute)}.prof dd{margin:0;font-weight:700}
+@media(max-width:760px){.view .wrap{grid-template-columns:1fr}}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:20px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.steps .ic{width:120px;height:96px;border-radius:12px;background:var(--blue2);display:grid;place-items:center;position:relative}
+.steps .ic svg{width:84px;height:68px}
+.steps .no{display:block;font-family:"Zen Kaku Gothic New";font-weight:900;color:var(--red);font-size:15px;margin-bottom:4px}
+.steps h3{margin-bottom:10px;font-size:clamp(19px,2.2vw,23px)}
+.steps p{color:var(--mute);margin-bottom:.4em}
+@media(max-width:560px){.steps li{grid-template-columns:1fr}.steps .ic{width:100%;height:84px}}
+
+/* deliverables */
+.docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 18px 22px;position:relative;box-shadow:6px 6px 0 var(--blue2);font-weight:700}
+.doc i{display:block;height:6px;width:60%;background:var(--line);border-radius:3px;margin:12px 0 6px}
+.doc i+i{width:85%}.doc i+i+i{width:45%}
+.doc span{font-size:13px;color:var(--red);font-weight:700;display:block;margin-bottom:6px}
+@media(max-width:860px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.docs{grid-template-columns:1fr}}
+
+/* price */
+.price{background:var(--blue);color:#fff}
+.price .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
+.tag{background:#fff;color:#18222d;border-radius:18px;padding:30px;text-align:center}
+.tag .nm{font-weight:700;margin-bottom:6px}
+.tag .yen{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:clamp(44px,6vw,64px);line-height:1.1;white-space:nowrap}
+.tag .yen small{font-size:.35em;margin-left:4px}
+.tag .sns{margin-top:16px;padding-top:16px;border-top:1px dashed #cfd7e0;font-size:15px}
+.tag .sns b{font-size:24px;font-family:"Zen Kaku Gothic New";white-space:nowrap;color:var(--red)}
+.opt{width:100%;border-collapse:collapse;margin:18px 0 24px}
+.opt th,.opt td{padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.25);text-align:left;vertical-align:top}
+.opt th{font-size:13px;font-weight:500;color:#b9cde0}
+.opt td:last-child,.opt th:last-child{text-align:right;white-space:nowrap;font-weight:700}
+.opt td p{margin:4px 0 0;font-size:14px;color:#d7e3ef;font-weight:400}
+.price h3{margin-top:6px}
+.price .small{font-size:14px;color:#d7e3ef}
+@media(max-width:760px){.price .wrap{grid-template-columns:1fr}}
+
+/* period */
+.tl{margin-top:36px;display:grid;grid-template-columns:8fr 3fr;gap:4px;font-weight:700;font-size:15px}
+.tl div{padding:18px 16px;border-radius:10px 0 0 10px;background:var(--blue);color:#fff}
+.tl div+div{border-radius:0 10px 10px 0;background:repeating-linear-gradient(-45deg,var(--blue2),var(--blue2) 8px,var(--card) 8px,var(--card) 16px);color:var(--ink);border:1px dashed var(--blue)}
+.tl small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.tlx{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+@media(max-width:640px){.tl{grid-template-columns:1fr}.tl div,.tl div+div{border-radius:10px}.cols{grid-template-columns:1fr}.tlx{display:none}}
+
+/* apply */
+.apply{background:var(--blue2)}
+.flow{list-style:none;padding:0;margin:36px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.flow li{background:var(--card);border-radius:14px;padding:22px 18px;position:relative;border:1px solid var(--line)}
+.flow b{display:block;font-family:"Zen Kaku Gothic New";font-size:18px;margin-bottom:6px}
+.flow span{font-size:13px;font-weight:700;color:var(--red)}
+.flow p{font-size:15px;color:var(--mute);margin:0}
+.flow li.key{border:2px solid var(--green)}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.flow{grid-template-columns:1fr}}
+.faq{margin-top:20px;display:grid;gap:10px}
+.faq details{background:var(--card);border-radius:12px;border:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:16px 20px;font-weight:700;list-style:none;display:flex;gap:10px}
+.faq summary::before{content:"Q";color:var(--red);font-family:"Zen Kaku Gothic New";font-weight:900}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{padding:0 20px 16px 44px;margin:0;color:var(--mute)}
+
+.final{background:var(--blue);color:#fff;text-align:center}
+.final h2{margin-bottom:14px}
+.final p{color:#d7e3ef;max-width:36em;margin:0 auto 26px}
+.final .cta{justify-content:center}
+footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);text-align:center}
+.mob{display:none}
+@media(max-width:600px){.mob{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30}.mob .btn{width:100%}footer{padding-bottom:96px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">契約前の見積り診断<small>一級建築士 まえちゃんの家づくりサポート</small></a>
+  <ul>
+    <li><a href="#worry">おすすめの方</a></li>
+    <li><a href="#support">サポート内容</a></li>
+    <li><a href="#price">料金</a></li>
+    <li><a href="#period">サポート期間</a></li>
+    <li><a href="#apply">お申込み</a></li>
+  </ul>
+  <a class="btn sm line-link" href="#apply">LINEで相談</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <span class="kicker">住宅会社2社の見積り比較 ＋ 本命の間取り確認</span>
+  <h1><span>その見積り、</span><span>契約する前に</span><span>一級建築士と見比べませんか</span></h1>
+  <p class="quote">「同じような家なのに、見積りが400万円も違う。何が違うんだろう？」</p>
+  <p class="lead">外構や照明はどこまで入っているのか。窓や断熱材の仕様はどう違うのか。総額だけでは分かりにくい2社の見積りを照らし合わせ、金額差の理由と、次の打ち合わせで聞くことを整理します。</p>
+  <div class="cta">
+    <a class="btn line-link" href="#apply"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-5.9C21.4 14.4 22 12.8 22 11c0-4.4-4.5-8-10-8z"/></svg>LINEで申込み・相談する</a>
+    <a class="ghost" href="#support">サポート内容を見る</a>
+  </div>
+
+  <div class="desk" aria-label="2社の見積書を比較しているイメージ">
+    <div class="sheet">
+      <span class="note n1">中身は？</span>
+      <header><b>A社 御見積書</b><span>延床 32坪</span></header>
+      <table>
+        <tr><td>本体工事</td><td>2,380万円</td></tr>
+        <tr><td><span class="hl">外構工事</span></td><td><span class="hl">別途</span></td></tr>
+        <tr><td><span class="hl">照明・カーテン</span></td><td><span class="hl">一式</span> 20万円</td></tr>
+        <tr><td>窓：樹脂アルミ複合</td><td>標準</td></tr>
+        <tr><td>諸費用</td><td><span class="hl">概算</span> 150万円</td></tr>
+        <tr class="total"><td>合計</td><td>2,850万円</td></tr>
+      </table>
+    </div>
+    <div class="diff"><small>差額</small><b>400万円</b><small>理由は？</small></div>
+    <div class="sheet">
+      <span class="note n2">仕様の違い？</span>
+      <header><b>B社 御見積書</b><span>延床 32坪</span></header>
+      <table>
+        <tr><td>本体工事</td><td>2,520万円</td></tr>
+        <tr><td>外構工事</td><td>250万円</td></tr>
+        <tr><td>照明・カーテン</td><td>60万円</td></tr>
+        <tr><td><span class="hl">窓：樹脂サッシ</span></td><td>標準</td></tr>
+        <tr><td>諸費用</td><td>420万円</td></tr>
+        <tr class="total"><td>合計</td><td>3,250万円</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="imgnote">※ 見積書はイメージです</p>
+</div></header>
+
+<section class="band" id="worry"><div class="wrap">
+  <h2>こんな方におすすめです</h2>
+  <ul class="worry">
+    <li>2社から見積りを取ったけれど、金額差の理由が分からない</li>
+    <li>窓や断熱材、住宅設備の違いをどう比べればいいか分からない</li>
+    <li>「別途」「一式」と書いてある項目や、あとから増えそうな費用が気になる</li>
+    <li>本命の間取りで進めたいけれど、暮らしやすさや工事の面で気になることがある</li>
+  </ul>
+</div></section>
+
+<section class="band view"><div class="wrap">
+  <div>
+    <h2>見るのは「総額」ではなく、<br>「中身」です</h2>
+    <p class="big">この間取りと仕様で建てるための費用が、<mark>見積りにどこまで入っているか</mark>。</p>
+    <p>2社の資料を照らし合わせ、金額差の理由と、次の打ち合わせで住宅会社に聞くことを整理します。どちらが安いかを決めるのではなく、ご夫婦が納得して判断できる材料をそろえるためのサポートです。</p>
+  </div>
+  <aside class="prof">
+    <h3>診断するのは</h3>
+    <dl>
+      <div><dt>資格</dt><dd>一級建築士</dd></div>
+      <div><dt>現在の仕事</dt><dd>木造住宅の設計・見積り・施工管理（現役）</dd></div>
+      <div><dt>だからできること</dt><dd>見積りを「作る側」の目で、項目の抜けや仕様の違いを読み解きます</dd></div>
+    </dl>
+  </aside>
+</div></section>
+
+<section class="band" id="support"><div class="wrap">
+  <h2>サポート内容</h2>
+  <ol class="steps">
+    <li>
+      <div class="ic"><svg viewBox="0 0 84 68" fill="none" stroke="var(--blue)" stroke-width="3"><rect x="4" y="6" width="34" height="56" rx="3" fill="var(--card)"/><rect x="46" y="6" width="34" height="56" rx="3" fill="var(--card)"/><path d="M11 20h20M11 30h20M11 40h14M53 20h20M53 30h20M53 40h14"/><path d="M9 40h22" stroke="var(--pink)" stroke-width="7" opacity=".9"/><path d="M11 40h14"/></svg></div>
+      <div><span class="no">STEP 1</span><h3>住宅会社2社の見積りを比較します</h3>
+      <p>本体工事、外構、照明、諸費用などを同じ項目に並べ、どこまでの費用が入っているかを確認します。</p>
+      <p>「別途」「一式」「概算」と書かれた項目や、追加費用になりそうな項目、予算を調整するなら見直せそうな項目も整理します。</p></div>
+    </li>
+    <li>
+      <div class="ic"><svg viewBox="0 0 84 68" fill="none" stroke="var(--blue)" stroke-width="3"><rect x="8" y="6" width="68" height="56" fill="var(--card)"/><path d="M8 32h36M44 6v56M44 40h32M26 32v30"/><path d="M14 6h12" stroke="var(--red)" stroke-width="4"/><circle cx="60" cy="22" r="9" stroke="var(--red)"/></svg></div>
+      <div><span class="no">STEP 2</span><h3>本命の間取り1案を確認します</h3>
+      <p>間取り図を見ながら、窓や設備などが見積り・仕様書にどう反映されているかを確認します。</p>
+      <p>家事動線や収納、家具の置き方も見ながら、今ある間取りで改善できそうなところや、費用・工事に関わる確認点をお伝えします。</p></div>
+    </li>
+    <li>
+      <div class="ic"><svg viewBox="0 0 84 68" fill="none" stroke="var(--blue)" stroke-width="3"><rect x="6" y="6" width="72" height="44" rx="4" fill="var(--card)"/><path d="M30 60h24M42 50v10"/><path d="M16 18h22M16 26h22M16 34h22M46 18h22M46 26h22M46 34h22"/><circle cx="57" cy="26" r="6" stroke="var(--red)"/></svg></div>
+      <div><span class="no">STEP 3</span><h3>Zoomで60分、比較結果をお伝えします</h3>
+      <p>「2社の差はどこにあるか」「次の打ち合わせで何を聞くか」を、比較表を見ながらご説明します。</p>
+      <p>比較表はご自身で追記できる形式なので、3社目の見積りが届いたときや、打ち合わせ後に金額が変わったときにも使えます。</p></div>
+    </li>
+    <li>
+      <div class="ic"><svg viewBox="0 0 84 68" fill="none" stroke="var(--blue)" stroke-width="3"><path d="M8 10h50v32H30l-12 10V42H8z" fill="var(--card)"/><path d="M40 26h36v26h-8v8l-10-8H40z" fill="var(--blue2)"/><path d="M50 38l5 5 11-11" stroke="var(--red)" stroke-width="4"/></svg></div>
+      <div><span class="no">STEP 4</span><h3>住宅会社から返ってきた回答を1回確認します</h3>
+      <p>住宅会社から回答が届いたら、その内容を一緒に確認します。</p>
+      <p>答えが出た項目と、契約前にもう一度確認したい項目を整理し、ご夫婦で判断できるようにします。</p></div>
+    </li>
+  </ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>お渡しする資料</h2>
+  <div class="docs">
+    <div class="doc"><span>資料 1</span>2社の見積り比較表<i></i><i></i><i></i></div>
+    <div class="doc"><span>資料 2</span>追加費用になりそうな項目・金額が未確定の項目の一覧<i></i><i></i><i></i></div>
+    <div class="doc"><span>資料 3</span>本命の間取りで確認したいポイント<i></i><i></i><i></i></div>
+    <div class="doc"><span>資料 4</span>次の打ち合わせでそのまま使える、住宅会社への質問リスト<i></i><i></i><i></i></div>
+  </div>
+</div></section>
+
+<section class="band price" id="price"><div class="wrap">
+  <div class="tag">
+    <p class="nm">契約前の見積り診断</p>
+    <p class="yen">165,000<small>円（税込）</small></p>
+    <p class="sns">SNSでの事例掲載にご協力いただける場合<br><b>143,000円</b>（税込）</p>
+  </div>
+  <div>
+    <h2>料金・追加オプション</h2>
+    <div class="scroll"><table class="opt">
+      <thead><tr><th>オプション</th><th>料金（税込）</th></tr></thead>
+      <tbody>
+        <tr><td><b>住宅会社1社追加</b><p>3社目の見積書・仕様書・間取り図を確認し、比較表と質問リストを更新します。</p></td><td>33,000円</td></tr>
+        <tr><td><b>サポート期間の延長</b><p>診断した内容について、打ち合わせ後に出てきた疑問や追加の質問を整理します。</p></td><td>30日ごとに<br>22,000円</td></tr>
+      </tbody>
+    </table></div>
+    <h3>SNSでの事例掲載について</h3>
+    <p class="small">掲載用に作り直した内容を事前にご確認いただき、ご了承いただいた範囲で使用します。</p>
+    <p class="small">間取りや仕様が大きく変わった場合の見積りの再診断は、内容に応じて個別にご案内します。</p>
+  </div>
+</div></section>
+
+<section class="band" id="period"><div class="wrap">
+  <h2>サポート期間は、診断に着手した日から<mark>8週間</mark></h2>
+  <div class="tl" aria-hidden="true">
+    <div>サポート期間 8週間<small>比較・間取り確認・Zoom説明・回答確認</small></div>
+    <div>＋最大30日<small>回答待ちの場合の回答確認</small></div>
+  </div>
+  <div class="tlx" aria-hidden="true"><span>着手日（資料がそろった日）</span><span>8週間</span><span>終了後30日</span></div>
+  <div class="cols">
+    <p><b>開始日は</b><br>2社の見積書・間取り図・お手元にある仕様資料をお預かりし、確認を始められる状態になった日です。</p>
+    <p><b>回答待ちのときは</b><br>期間内に住宅会社へ質問を送り、回答を待っている場合は、基本料金に含まれる1回の回答確認を、サポート終了後30日以内までご利用いただけます。</p>
+  </div>
+</div></section>
+
+<section class="band apply" id="apply"><div class="wrap">
+  <h2>お申込みの流れ</h2>
+  <ol class="flow">
+    <li><span>1</span><b>無料個別相談</b><p>まずは現在の状況をお聞きします。</p></li>
+    <li class="key"><span>2</span><b>3日以内にLINEでご連絡</b><p>無料個別相談のあとにご案内を受け取った方は、ご案内から3日以内にLINEでご連絡ください。</p></li>
+    <li><span>3</span><b>資料と契約予定日の確認</b><p>資料の準備状況と住宅会社との契約予定日を確認し、正式なお申込みをご案内します。</p></li>
+    <li><span>4</span><b>お申込み・お支払い</b><p>診断に必要な資料がそろう段階でご案内します。</p></li>
+  </ol>
+  <div class="faq">
+    <details open><summary>まだ2社分の見積りがそろっていません</summary><p>これから住宅会社を探す方や、まだ2社分の見積りがそろっていない方も、LINEでその旨をお知らせください。正式なお申込みとお支払いは、診断に必要な資料がそろう段階でご案内します。</p></details>
+    <details><summary>3社目の見積りも見てもらえますか？</summary><p>「住宅会社1社追加」（33,000円・税込）で、3社目の見積書・仕様書・間取り図を確認し、比較表と質問リストを更新します。</p></details>
+    <details><summary>打ち合わせで間取りや仕様が大きく変わったら？</summary><p>見積りの再診断は、内容に応じて個別にご案内します。打ち合わせ後の疑問の整理は「サポート期間の延長」（30日ごとに22,000円・税込）でも承ります。</p></details>
+  </div>
+</div></section>
+
+<section class="band final"><div class="wrap">
+  <h2>契約のハンコを押す前に、<br>一度だけ立ち止まりましょう</h2>
+  <p>金額差の理由が分かれば、次の打ち合わせで聞くことが決まります。ご夫婦が納得して選べるよう、一緒に整理します。</p>
+  <div class="cta"><a class="btn line-link" href="#apply"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-5.9C21.4 14.4 22 12.8 22 11c0-4.4-4.5-8-10-8z"/></svg>LINEで申込み・相談する</a></div>
+</div></section>
+
+<footer>契約前の見積り診断｜一級建築士 まえちゃんの家づくりサポート</footer>
+<div class="mob"><a class="btn line-link" href="#apply">LINEで申込み・相談する</a></div>
+
+<script>
+{
+  // LINE公式アカウントのURLが決まったらここに入れてください（例: https://lin.ee/xxxx）
+  const LINE_URL = "";
+  if (LINE_URL) for (const a of document.querySelectorAll('.line-link')) { a.href = LINE_URL; a.target = "_blank"; a.rel = "noopener"; }
+}
+</script>
+</body>
+</html>
