@@ -1,0 +1,267 @@
+/* 住宅会社選びの参考書 共通スタイル(A4縦・PDF出力用)
+   第1章で確定したら、第2章以降もこのファイルを共通で使う */
+
+:root {
+  --navy: #1f3550;
+  --navy-2: #34506f;
+  --wood: #b07a3e;
+  --wood-soft: #f6efe5;
+  --mist: #eef2f5;
+  --line: #d5dde4;
+  --ink: #2a2f35;
+  --ink-2: #5b6470;
+  --mark: #fff1b8;
+}
+
+@page {
+  size: A4;
+  margin: 22mm 20mm 20mm 20mm;
+  @top-left {
+    content: "住宅会社選びの参考書";
+    font: 500 7.5pt "Noto Sans JP", sans-serif;
+    color: #8a939d;
+    vertical-align: bottom;
+    padding-bottom: 4mm;
+  }
+  @top-right {
+    content: string(chapter);
+    font: 500 7.5pt "Noto Sans JP", sans-serif;
+    color: #8a939d;
+    vertical-align: bottom;
+    padding-bottom: 4mm;
+  }
+  @bottom-center {
+    content: counter(page);
+    font: 500 8pt "Noto Sans JP", sans-serif;
+    color: #8a939d;
+  }
+}
+
+@page opener {
+  margin: 0;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 400;
+  font-size: 10pt;
+  line-height: 1.95;
+  color: var(--ink);
+  font-feature-settings: "palt" 0;
+  text-align: justify;
+  line-break: strict;
+}
+
+.chapter-name { string-set: chapter content(); display: none; }
+
+/* ---------- 章扉 ---------- */
+.opener {
+  page: opener;
+  break-after: page;
+  height: 297mm;
+  width: 210mm;
+  position: relative;
+  background: var(--navy);
+  color: #fff;
+  overflow: hidden;
+}
+.opener::before {
+  /* 屋根形のモチーフ */
+  content: "";
+  position: absolute;
+  right: -40mm;
+  top: 26mm;
+  width: 170mm;
+  height: 170mm;
+  border: 1.2mm solid rgba(255,255,255,.07);
+  transform: rotate(45deg);
+}
+.opener .inner { position: absolute; left: 24mm; right: 24mm; top: 46mm; }
+.opener .label {
+  font-weight: 500; font-size: 10pt; letter-spacing: .3em; color: #c9a77c;
+}
+.opener .num {
+  font-weight: 700; font-size: 64pt; line-height: 1; margin: 4mm 0 10mm;
+  letter-spacing: .02em;
+}
+.opener .num small { font-size: 22pt; margin-left: 2mm; font-weight: 500; }
+.opener h1 {
+  font-weight: 700; font-size: 25pt; line-height: 1.5; margin: 0 0 5mm;
+  letter-spacing: .02em;
+}
+.opener .sub {
+  display: inline-block; font-size: 10pt; font-weight: 500;
+  border: 1px solid rgba(255,255,255,.5); padding: 1mm 4mm; letter-spacing: .15em;
+}
+.opener .boxes { position: absolute; left: 24mm; right: 24mm; bottom: 26mm; }
+.opener .box {
+  background: rgba(255,255,255,.07); border-left: 1.2mm solid var(--wood);
+  padding: 5mm 7mm; margin-top: 5mm; font-size: 9.8pt; line-height: 1.85;
+}
+.opener .box h3 {
+  margin: 0 0 2mm; font-size: 9pt; letter-spacing: .15em; color: #d8b98e; font-weight: 700;
+}
+.opener .box ul { margin: 0; padding-left: 1.1em; }
+.opener .box li { margin: .4mm 0; }
+
+/* ---------- 本文 ---------- */
+main { }
+
+.lead {
+  font-size: 10.6pt; line-height: 2.05; margin: 0 0 7mm;
+}
+
+h2.sec {
+  break-before: page;
+  margin: 0 0 7mm;
+  padding: 0 0 4mm;
+  border-bottom: 1.4px solid var(--navy);
+  font-size: 15.5pt; line-height: 1.5; font-weight: 700; color: var(--navy);
+  display: flex; gap: 4mm; align-items: baseline;
+}
+h2.sec.flow { break-before: auto; margin-top: 12mm; }
+h2.sec .no {
+  flex: none;
+  font-size: 10pt; font-weight: 700; color: #fff; background: var(--navy);
+  padding: .6mm 2.6mm; letter-spacing: .05em; position: relative; top: -1mm;
+}
+h3 {
+  font-size: 11.5pt; color: var(--navy); margin: 8mm 0 2.5mm; line-height: 1.6;
+  padding-left: 3.5mm; border-left: 1mm solid var(--wood);
+  break-after: avoid;
+}
+p { margin: 0 0 3.6mm; orphans: 2; widows: 2; }
+strong { font-weight: 700; background: linear-gradient(transparent 62%, var(--mark) 62%); }
+ul.dots, ol.nums { margin: 0 0 4mm; padding-left: 1.3em; }
+ul.dots li, ol.nums li { margin: .6mm 0; }
+
+/* セリフ(住宅会社や相談者の言葉) */
+.quote {
+  font-weight: 500; color: var(--navy-2);
+  margin: 4mm 0; padding: 3mm 5mm; background: var(--mist); border-radius: 1.5mm;
+}
+
+/* 私なら(建築士の判断) */
+.watashi {
+  margin: 6mm 0; padding: 5mm 6mm 4mm; background: var(--wood-soft);
+  border: 1px solid #e6d5bd; border-radius: 2mm; position: relative; break-inside: avoid;
+}
+.watashi .tag {
+  position: absolute; top: -3.2mm; left: 5mm; background: var(--wood); color: #fff;
+  font-size: 8.5pt; font-weight: 700; padding: .4mm 3mm; letter-spacing: .1em; border-radius: 1mm;
+}
+.watashi p:last-child { margin-bottom: 0; }
+
+/* 住宅会社への質問 */
+.ask {
+  margin: 6mm 0; border: 1.4px solid var(--navy); border-radius: 2mm; break-inside: avoid;
+}
+.ask .head {
+  background: var(--navy); color: #fff; font-weight: 700; font-size: 9pt;
+  padding: 1.4mm 5mm; letter-spacing: .1em;
+}
+.ask .body { padding: 4mm 6mm; }
+.ask .q {
+  font-weight: 500; font-size: 10.4pt; color: var(--navy); line-height: 1.85;
+  padding-left: 7mm; position: relative; margin: 0 0 2mm;
+}
+.ask .q::before {
+  content: "Q"; position: absolute; left: 0; top: .2mm; font-weight: 700; color: var(--wood);
+}
+.ask .note { font-size: 8.8pt; color: var(--ink-2); margin: 2mm 0 0; line-height: 1.75; }
+
+/* 説明のための例 / 図 */
+.figure { margin: 6mm 0; break-inside: avoid; }
+.figure .cap {
+  font-size: 8.8pt; font-weight: 700; color: var(--navy); margin-bottom: 2mm; letter-spacing: .05em;
+}
+.figure .cap span { color: var(--wood); margin-right: 2mm; }
+.figure .src { font-size: 8pt; color: var(--ink-2); margin-top: 1.5mm; line-height: 1.6; }
+
+table.cmp { width: 100%; border-collapse: collapse; font-size: 8.9pt; line-height: 1.65; }
+table.cmp th, table.cmp td { border: 1px solid var(--line); padding: 2mm 3mm; vertical-align: top; text-align: left; }
+table.cmp thead th { background: var(--navy); color: #fff; font-weight: 700; }
+table.cmp tbody th { background: var(--mist); color: var(--navy); width: 22%; font-weight: 700; }
+
+.four { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.four .cell {
+  border: 1px solid var(--line); border-top: 1.2mm solid var(--navy); padding: 3mm 4mm;
+  font-size: 9pt; line-height: 1.7; background: #fff;
+}
+.four .cell b { display: block; color: var(--navy); font-size: 10pt; margin-bottom: 1mm; }
+.four .cell b i { font-style: normal; color: var(--wood); margin-right: 1.5mm; }
+
+/* 注意・補足 */
+.aside {
+  margin: 5mm 0; padding: 3.5mm 5mm; border-left: 1mm solid #9aa7b4; background: #f7f9fa;
+  font-size: 9pt; line-height: 1.8; color: #444c55; break-inside: avoid;
+}
+.aside b { color: var(--navy); }
+
+/* 弱い判断材料リスト */
+.weak { margin: 5mm 0; break-inside: avoid; }
+.weak .row { display: grid; grid-template-columns: 38mm 1fr; border-bottom: 1px dashed var(--line); padding: 2.2mm 0; font-size: 9.2pt; line-height: 1.75; }
+.weak .row:first-child { border-top: 1px solid var(--line); }
+.weak .row b { color: var(--navy); }
+
+/* まとめ */
+.summary { break-before: page; }
+.summary .check { border: 1.4px solid var(--navy); border-radius: 2mm; padding: 2mm 6mm 3mm; margin: 0 0 8mm; }
+.summary .item { display: grid; grid-template-columns: 7mm 1fr; padding: 3mm 0; border-bottom: 1px solid var(--line); }
+.summary .item:last-child { border-bottom: none; }
+.summary .box { width: 4.2mm; height: 4.2mm; border: 1.3px solid var(--navy); margin-top: 1.4mm; border-radius: .6mm; }
+.summary .item b { display: block; color: var(--navy); font-size: 10.2pt; }
+.summary .item span { font-size: 9pt; color: var(--ink-2); line-height: 1.7; }
+
+/* コラム */
+.column {
+  background: var(--navy); color: #eef2f5; border-radius: 2mm; padding: 6mm 8mm 5mm;
+  break-inside: avoid; margin: 0 0 6mm;
+}
+.column .tag { font-size: 8.5pt; color: #d8b98e; letter-spacing: .2em; font-weight: 700; }
+.column h4 { font-size: 12.5pt; margin: 1.5mm 0 3mm; color: #fff; line-height: 1.6; }
+.column p { font-size: 9.4pt; line-height: 1.95; }
+.column p:last-child { margin: 0; }
+.column strong { background: none; color: #f0d6ad; }
+
+.next {
+  display: flex; gap: 4mm; align-items: center; font-size: 9.2pt; color: var(--ink-2);
+  border-top: 1px solid var(--line); padding-top: 4mm;
+}
+.next b { color: var(--navy); }
+.next .arrow { background: var(--wood); color: #fff; font-weight: 700; font-size: 8.5pt; padding: .6mm 3mm; border-radius: 1mm; letter-spacing: .1em; flex: none; }
+
+/* ワークシート */
+.sheet { break-before: page; }
+.sheet .title {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  border-bottom: 1.4px solid var(--navy); padding-bottom: 3mm; margin-bottom: 4mm;
+}
+.sheet .title .t { font-size: 15pt; font-weight: 700; color: var(--navy); line-height: 1.4; }
+.sheet .title .t small { display: block; font-size: 8.5pt; color: var(--wood); letter-spacing: .2em; }
+.sheet .title .meta { font-size: 8.5pt; color: var(--ink-2); }
+.sheet .how { font-size: 8.8pt; color: var(--ink-2); line-height: 1.75; margin-bottom: 4mm; }
+.field { border: 1px solid var(--line); border-radius: 1.5mm; margin-bottom: 3mm; break-inside: avoid; }
+.field .fh { background: var(--mist); padding: 1.4mm 4mm; font-size: 9.2pt; font-weight: 700; color: var(--navy); display: flex; justify-content: space-between; }
+.field .fh span { font-weight: 400; color: var(--ink-2); font-size: 8.2pt; }
+.field .lines { padding: 0 4mm; }
+.field .lines div { height: 7.2mm; border-bottom: 1px dotted #b9c3cc; }
+.field .lines div:last-child { border-bottom: none; }
+.field .two { display: grid; grid-template-columns: 1fr 1fr; }
+.field .two > div + div { border-left: 1px solid var(--line); }
+.field .two .sub { font-size: 8.2pt; color: var(--ink-2); padding: 1mm 4mm 0; }
+.prio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; }
+.prio > div { padding: 1.5mm 4mm 2mm; }
+.prio > div + div { border-left: 1px solid var(--line); }
+.prio .n { font-size: 8.2pt; color: var(--wood); font-weight: 700; }
+.prio .ln { height: 13mm; border-bottom: 1px dotted #b9c3cc; }
+
+.basis { font-size: 7.8pt; color: #8a939d; margin-top: 6mm; line-height: 1.6; }
