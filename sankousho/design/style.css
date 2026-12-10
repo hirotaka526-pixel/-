@@ -24,7 +24,7 @@
     padding-bottom: 4mm;
   }
   @top-right {
-    content: string(chapter);
+    content: "";
     font: 500 7.5pt "Noto Sans JP", sans-serif;
     color: #8a939d;
     vertical-align: bottom;
@@ -60,7 +60,7 @@ body {
   line-break: strict;
 }
 
-.chapter-name { string-set: chapter content(); display: none; }
+.chapter-name { string-set: chapter content(); position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
 
 /* ---------- 章扉 ---------- */
 .opener {
@@ -150,13 +150,13 @@ ul.dots li, ol.nums li { margin: .6mm 0; }
 }
 
 /* 私なら(建築士の判断) */
-.watashi {
-  margin: 6mm 0; padding: 5mm 6mm 4mm; background: var(--wood-soft);
+.watashi { break-inside: avoid;
+  margin: 6mm 0; padding: 8.5mm 6mm 4mm; background: var(--wood-soft);
   border: 1px solid #e6d5bd; border-radius: 2mm; position: relative; break-inside: avoid;
 }
 .watashi .tag {
-  position: absolute; top: -3.2mm; left: 5mm; background: var(--wood); color: #fff;
-  font-size: 8.5pt; font-weight: 700; padding: .4mm 3mm; letter-spacing: .1em; border-radius: 1mm;
+  position: absolute; top: 0; left: 5mm; background: var(--wood); color: #fff;
+  font-size: 8.5pt; font-weight: 700; padding: .4mm 3mm; letter-spacing: .1em; border-radius: 0 0 1mm 1mm;
 }
 .watashi p:last-child { margin-bottom: 0; }
 
@@ -265,3 +265,41 @@ table.cmp tbody th { background: var(--mist); color: var(--navy); width: 22%; fo
 .prio .ln { height: 13mm; border-bottom: 1px dotted #b9c3cc; }
 
 .basis { font-size: 7.8pt; color: #8a939d; margin-top: 6mm; line-height: 1.6; }
+
+/* ---------- v6で追加した部品 ---------- */
+/* 実例ボックス */
+.case { margin: 6mm 0; border: 1px solid var(--line); border-radius: 2mm; overflow: hidden; break-inside: avoid-page; }
+.case .ch { display: flex; align-items: center; gap: 3mm; background: var(--mist); padding: 2.2mm 5mm; }
+.case .ch .lab { background: #8a4b3a; color: #fff; font-size: 8pt; font-weight: 700; padding: .4mm 2.4mm; border-radius: 1mm; letter-spacing: .1em; flex: none; }
+.case .ch .tt { font-weight: 700; color: var(--navy); font-size: 10.6pt; line-height: 1.5; }
+.case .cb { padding: 4mm 6mm 1mm; }
+
+/* 流れ図(縦のステップ) */
+.flowsteps { list-style: none; padding: 0; margin: 4mm 0 4mm; counter-reset: fs; }
+.flowsteps li { counter-increment: fs; position: relative; padding: 1.6mm 0 1.6mm 10mm; font-size: 9.4pt; line-height: 1.7; }
+.flowsteps li::before { content: counter(fs); position: absolute; left: 0; top: 1.7mm; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy); color: #fff; font-size: 8pt; font-weight: 700; text-align: center; line-height: 6mm; }
+.flowsteps li:not(:last-child)::after { content: ""; position: absolute; left: 2.85mm; top: 8mm; bottom: -1.6mm; width: .3mm; background: #b9c3cc; }
+.flowsteps li.bad::before { background: #8a4b3a; }
+
+/* 費用リスト(2列) */
+.costs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 5mm; margin: 2mm 0 4mm; padding: 3mm 5mm; background: #fbf8f4; border-radius: 1.5mm; font-size: 9.2pt; }
+.costs span::before { content: "□"; color: var(--wood); margin-right: 1.5mm; }
+
+/* 小コラム */
+.minicol { margin: 6mm 0; padding: 4.5mm 6mm; border: 1.2px dashed var(--wood); border-radius: 2mm; break-inside: avoid; background: #fffdf9; }
+.minicol .mh { font-weight: 700; color: var(--wood); font-size: 9.6pt; margin-bottom: 2mm; }
+.minicol p { font-size: 9.2pt; line-height: 1.85; margin-bottom: 2mm; }
+.minicol p:last-child { margin-bottom: 0; }
+
+/* 順番の図(横4ステップ) */
+.order { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; margin: 5mm 0 7mm; }
+.order .st { position: relative; background: var(--navy); color: #fff; padding: 3mm 3mm 3.5mm; border-radius: 1.5mm; font-size: 8.8pt; line-height: 1.55; }
+.order .st b { display: block; font-size: 7.5pt; color: #d8b98e; letter-spacing: .15em; margin-bottom: 1mm; }
+.order .st:not(:last-child)::after { content: ""; position: absolute; right: -2.6mm; top: 50%; transform: translateY(-50%); border: 1.6mm solid transparent; border-left-color: var(--navy); z-index: 2; }
+.order .st:last-child { background: var(--wood); }
+
+/* 見出しh4(ステップ) */
+h4.step { font-size: 10.8pt; color: var(--navy); margin: 7mm 0 2mm; break-after: avoid; }
+h4.step span { display: inline-block; background: var(--mist); color: var(--navy); font-size: 8.5pt; padding: .3mm 2.4mm; margin-right: 2mm; border-radius: 1mm; }
+
+.lead-q { font-size: 15pt; font-weight: 700; color: var(--navy); margin: 0 0 5mm; line-height: 1.6; }
