@@ -58,6 +58,13 @@ SPECIAL['図2-7'] = '''<div class="fig"><div class="cap">図2-7　家の価格�
 <span class="lab">広告・展示場が多い会社</span><div class="bar"><span class="c" style="width:55%">原価</span><span class="s" style="width:33%">販管費</span><span class="r" style="width:12%">利益</span></div>
 <span class="lab">広告・展示場が少ない会社</span><div class="bar"><span class="c" style="width:70%">原価</span><span class="s" style="width:18%">販管費</span><span class="r" style="width:12%">利益</span></div>
 </div><div class="note">※割合は考え方を示すための例で、実際の数字ではありません。原価は大きく変わらず、販管費の幅が会社によって違います</div></div>'''
+SPECIAL['図3-7'] = '''<div class="fig"><div class="cap">図3-7　良い住宅会社を見分ける6つのポイント</div><div class="steps six">
+<div><b>1　価格</b>全部含めた総額で説明してくれる</div>
+<div><b>2　性能</b>暮らしがどう変わるかで説明してくれる</div>
+<div><b>3　得意・不得意</b>苦手なことも話してくれる</div>
+<div><b>4　デメリット</b>将来の費用まで説明してくれる</div>
+<div><b>5　できないこと</b>理由と代わりの方法を伝えてくれる</div>
+<div><b>6　要望</b>理由を聞いて、プロとして提案してくれる</div></div></div>'''
 SPECIAL['図2-8'] = '''<div class="fig"><div class="cap">図2-8　優先順位から、候補の会社を考える</div><div class="steps">
 <div><b>STEP 1</b>わが家の優先順位の1位を確かめる</div>
 <div><b>STEP 2</b>その要望を得意とする会社のタイプを考える</div>
@@ -183,8 +190,12 @@ body.append(f'''<section class="cover">
 for name in order:
     b = sections[name]
     if name == '導入':
-        body.append('<h2 class="sec"><span class="no">はじめに</span>' + '「大手と工務店、どっちがいいですか？」' + '</h2>')
-        b = b.split('\n', 1)[1] if b.startswith('「大手と工務店') else b
+        first, rest = (b.split('\n', 1) + [''])[:2]
+        if first.startswith('「'):
+            body.append('<h2 class="sec"><span class="no">はじめに</span>' + inline(first) + '</h2>')
+            b = rest
+        else:
+            body.append('<h2 class="sec"><span class="no">はじめに</span></h2>')
         body.append(render(b))
     elif re.match(r'\d+-\d+ ', name):
         no, t = name.split(' ', 1)
@@ -204,13 +215,18 @@ for name in order:
         body.append('<h2 class="sec"><span class="no">チェックリスト</span>次の打ち合わせで確かめること</h2>'
                     '<p class="check-intro">候補の会社ごとにコピーして使ってください<br>「要確認」に印がついた項目は、次の打ち合わせで質問します</p>'
                     '<table class="check"><thead><tr><th>No.</th><th>確認項目</th><th>見るところ</th><th>はい</th><th>要確認</th><th>いいえ</th></tr></thead><tbody>' + trs + '</tbody></table>'
-                    '<div class="memo">次の打ち合わせのメモ（会社名：　　　　　　　　　　日付：　　　　）' + '<div class="ln"></div>' * 3 + '</div>')
+                    '<div class="memo">次の打ち合わせのメモ（会社名：　　　　　　　　　　日付：　　　　）' + '<div class="ln"></div>' * (3 if len(rows) <= 11 else 2) + '</div>')
     elif name.startswith('コラム'):
         paras = b.split('\n')
         nxt = ''
         if paras and paras[-1].startswith('次の章では'):
             nxt = paras.pop()
-        body.append('<div class="column"><div class="lab">建築士として伝えたいこと</div><h2>会社の名前は、入り口にすぎません</h2>' + render('\n'.join(paras)) + '</div>')
+        ctitle = '会社の名前は、入り口にすぎません'
+        while paras and not paras[0].strip():
+            paras.pop(0)
+        if paras and paras[0].startswith('### '):
+            ctitle = paras.pop(0)[4:].strip()
+        body.append(f'<div class="column"><div class="lab">建築士として伝えたいこと</div><h2>{inline(ctitle)}</h2>' + render('\n'.join(paras)) + '</div>')
         if nxt:
             body.append(f'<div class="next"><b>次の章へ</b>　{inline(nxt)}</div>')
     elif name.startswith('基準日'):
@@ -220,7 +236,19 @@ for name in order:
         rows = [l for l in b.split('\n') if l.startswith('|') and not re.match(r'^\|\s*-', l)]
         heads = [x.strip() for x in rows[0].strip('|').split('|')]
         items = [r.strip('|').split('|')[0].strip() for r in rows[1:]]
-        EX = {
+        stitle = name.split('｜', 1)[1].strip() if '｜' in name else '候補の住宅会社を整理するシート'
+        EX3 = {
+            '総額で説明してくれたか': ['本体価格のみ→総額は後日', '総額で説明あり', '総額で説明あり'],
+            '標準仕様の理由（商品名）': ['「人気です」／商品名は後日', '商品名を即答／理由の説明あり', '商品名は即答／理由はあいまい'],
+            '性能で暮らしがどう変わるかの説明': ['数値の説明のみ', '電気代の差まで説明', '冬の室温の実測を見せてもらった'],
+            '得意なこと・苦手なこと': ['「何でもできます」', '間取りの提案が得意／工期は長め', '性能が得意／デザインは控えめ'],
+            '設備のデメリットの説明': ['メリットのみ', '床暖房の使う期間まで説明', '交換費用の目安あり'],
+            '「できない」と言われたこと・その理由': ['なし', 'バルコニーの大きな物置→構造の理由と代わりの案', 'なし'],
+            '要望の理由を聞き返されたか': ['要望どおりの図面', '朝の動きを3時間聞かれた', '一部聞かれた'],
+            '現場の見学と説明': ['見学できない（理由の説明なし）', '構造見学会で説明あり', '完成した家の見学のみ'],
+            '正直に話し合えそうか（ひと言）': ['もう一度聞いてから', '言いにくいことも言ってくれた', '次は設計の方と話す'],
+        }
+        EX = EX3 if chap == 3 else {
             '会社のタイプ': ['ハウスメーカー', '工務店', '地域ビルダー'],
             '代表の出身（営業・設計・工事）': ['（大手のため確認せず）', '工事出身', '営業出身'],
             '間取りを描く人（建築士か）': ['営業担当→社内の設計部', '社長（一級建築士）', '設計担当（二級建築士）'],
@@ -234,10 +262,10 @@ for name in order:
         ex = ''.join('<tr><th>%s</th>%s</tr>' % (inline(it), ''.join(f'<td>{inline(v)}</td>' for v in EX.get(it, ['', '', '']))) for it in items)
         blank = ''.join(f'<tr><th>{inline(it)}</th><td></td><td></td><td></td></tr>' for it in items)
         th = ''.join(f'<th>{inline(h)}</th>' for h in heads)
-        body.append(f'<div class="sheet-title"><span class="badge">WORKSHEET 0{chap}</span>候補の住宅会社を整理するシート</div>'
+        body.append(f'<div class="sheet-title"><span class="badge">WORKSHEET 0{chap}</span>{stitle}</div>'
                     '<div class="sheet-sub">記入例｜比較のための例です。実在の会社ではありません</div>'
                     f'<table class="sheet example"><thead><tr>{th}</tr></thead><tbody>{ex}</tbody></table>')
-        body.append(f'<div class="sheet-title">候補の住宅会社を整理するシート</div>'
+        body.append(f'<div class="sheet-title">{stitle}</div>'
                     '<div class="sheet-sub">記入用｜話を聞いた日に、その場で書き込みます</div>'
                     f'<table class="sheet"><thead><tr>{th}</tr></thead><tbody>{blank}</tbody></table>')
 

@@ -159,3 +159,6 @@ table.sheet tbody th { width: 46mm; text-align: left; background: #f6f6f6; }
 table.sheet td { height: 17mm; }
 table.sheet.example td { height: auto; color: #6b4f45; font-family: var(--sans); }
 .badge { display: inline-block; font: 700 9pt var(--sans); padding: .5mm 3mm; border-radius: 1mm; background: var(--pink); margin-right: 2mm; }
+
+.steps.six { grid-template-columns: repeat(3, 1fr); }
+.steps.six div:last-child { background: #fff; }
