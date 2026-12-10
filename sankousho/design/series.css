@@ -1,0 +1,161 @@
+/* 住宅会社選びの参考書｜シリーズ共通デザイン（第2章〜）
+   生成り #FFFDFA / 章扉ベージュ #F8EFE7 / くすみピンク #EBD1C6 / 本文ブラウン #433632 */
+:root {
+  --paper: #FFFDFA;
+  --beige: #F8EFE7;
+  --pink: #EBD1C6;
+  --pink-soft: #F6E7E0;
+  --ink: #433632;
+  --ink-2: #6f605a;
+  --line: #d9c9bf;
+  --olive: #8a8a5c;
+  --serif: "Noto Serif JP", serif;
+  --sans: "Noto Sans JP", sans-serif;
+}
+
+@page {
+  size: A4;
+  background: #FFFDFA;
+  margin: 20mm 21mm 20mm 21mm;
+  @top-left { content: "住宅会社選びの参考書"; font: 400 8pt var(--sans); color: #a8968c; vertical-align: bottom; padding-bottom: 5mm; }
+  @top-right { content: ""; font: 400 8pt var(--sans); color: #a8968c; vertical-align: bottom; padding-bottom: 5mm; }
+  @bottom-center { content: counter(page); font: 400 8.5pt var(--sans); color: #a8968c; }
+}
+@page cover { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: var(--sans); font-size: 13pt; line-height: 1.7; color: var(--ink); background: var(--paper); font-feature-settings: "palt" 0; }
+
+p { margin: 0 0 5.5mm; }
+strong { font-weight: 700; background: linear-gradient(transparent 62%, var(--pink) 62%); }
+
+/* ---- 章扉 ---- */
+.cover { page: cover; width: 210mm; height: 297mm; background: var(--beige); position: relative; overflow: hidden; break-after: page; }
+.cover .series { position: absolute; top: 18mm; left: 21mm; font: 500 10pt var(--sans); letter-spacing: .2em; color: var(--ink-2); }
+.cover .chap { position: absolute; top: 30mm; left: 19mm; font-family: var(--serif); color: var(--ink); line-height: 1; }
+.cover .chap .lab { display: block; font-size: 15pt; letter-spacing: .3em; margin: 0 0 3mm 2mm; }
+.cover .chap .num { font-size: 92pt; font-weight: 500; letter-spacing: -.02em; }
+.cover .photo { position: absolute; top: 78mm; left: 21mm; right: 21mm; height: 120mm; border-radius: 3mm; overflow: hidden;
+  background: repeating-linear-gradient(135deg, #f1e3d8 0 10mm, #efdfd3 10mm 20mm); border: 1.2px dashed #c9ad9e;
+  display: flex; align-items: center; justify-content: center; text-align: center; color: #a1877a; font-size: 10.5pt; line-height: 1.8; }
+.cover .photo img { width: 100%; height: 100%; object-fit: cover; }
+.cover h1 { position: absolute; top: 208mm; left: 21mm; right: 21mm; margin: 0; font: 600 29pt/1.45 var(--serif); color: var(--ink); }
+.cover .lead { position: absolute; top: 240mm; left: 21mm; right: 21mm; font-size: 12pt; line-height: 1.8; color: var(--ink-2); border-left: 3px solid var(--pink); padding-left: 5mm; }
+
+/* ---- 見出し ---- */
+h2.sec { break-before: page; font: 600 24pt/1.4 var(--serif); margin: 0 0 9mm; padding-bottom: 4mm; border-bottom: 1px solid var(--line); }
+h2.sec .no { display: block; font: 500 11pt var(--sans); letter-spacing: .15em; color: #b08876; margin-bottom: 2mm; }
+h2.sec.flow { break-before: auto; margin-top: 14mm; }
+h3 { font: 600 16pt/1.5 var(--serif); margin: 10mm 0 4mm; padding-left: 4mm; border-left: 4px solid var(--pink); break-after: avoid; }
+h3.case { border: none; padding: 0; break-after: avoid; }
+h3.case .tag { display: inline-block; font: 700 9.5pt var(--sans); background: var(--ink); color: #fff; padding: .6mm 3mm; border-radius: 1mm; margin-right: 3mm; vertical-align: 2pt; letter-spacing: .08em; }
+h4 { font: 700 13pt var(--sans); margin: 6mm 0 2mm; color: #8c6a5c; break-after: avoid; }
+
+ul, ol { margin: 0 0 6mm; padding-left: 7mm; }
+li { margin-bottom: 1.5mm; }
+ul.dot { list-style: none; padding-left: 0; }
+ul.dot li { position: relative; padding-left: 6mm; }
+ul.dot li::before { content: ""; position: absolute; left: 1mm; top: 3.6mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--pink); }
+
+/* ---- 判断のひと言 ---- */
+.key { margin: 7mm 0; padding: 5mm 6mm; background: var(--pink-soft); border-radius: 2mm; font-weight: 700; break-inside: avoid; }
+
+/* ---- 私なら ---- */
+.watashi { margin: 8mm 0; padding: 10mm 7mm 5mm; background: var(--beige); border-radius: 3mm; position: relative; break-inside: avoid; }
+.watashi .tag { position: absolute; top: 0; left: 6mm; background: #b08876; color: #fff; font: 700 10pt var(--sans); padding: 1mm 4mm; border-radius: 0 0 1.5mm 1.5mm; letter-spacing: .12em; }
+.watashi p:last-child { margin-bottom: 0; }
+
+/* ---- 住宅会社への質問 ---- */
+.ask { margin: 8mm 0; border: 1.5px solid var(--pink); border-radius: 3mm; background: #fff; break-inside: avoid; overflow: hidden; }
+.ask .head { background: var(--pink); padding: 2.5mm 6mm; font: 700 11pt var(--sans); letter-spacing: .08em; }
+.ask .head small { font-weight: 400; font-size: 9.5pt; margin-left: 2mm; }
+.ask ul { list-style: none; margin: 0; padding: 4mm 6mm 2mm; }
+.ask li { position: relative; padding-left: 8mm; margin-bottom: 3mm; }
+.ask li::before { content: "Q"; position: absolute; left: 0; top: 0; font: 700 13pt var(--serif); color: #b08876; }
+
+/* ---- 挿絵 ---- */
+.illust { margin: 8mm 0; break-inside: avoid; }
+.illust .img { height: 62mm; border-radius: 3mm; background: linear-gradient(160deg, #f7ece3, #efe0d6); border: 1.2px dashed #c9ad9e;
+  display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12mm; color: #a1877a; font-size: 10pt; line-height: 1.7; }
+.illust .img.tall { height: 95mm; }
+.illust .say { margin-top: 3mm; font-size: 11.5pt; color: var(--ink-2); padding-left: 5mm; border-left: 2px solid var(--pink); }
+
+/* ---- 図・表 ---- */
+.fig { margin: 8mm 0; break-inside: avoid; }
+.fig .cap { font: 700 11pt var(--sans); margin-bottom: 3mm; color: #8c6a5c; }
+.fig .note { font-size: 9.5pt; color: var(--ink-2); margin-top: 2mm; }
+table.t { width: 100%; border-collapse: collapse; font-size: 10pt; line-height: 1.55; background: #fff; }
+table.t th, table.t td { border: 1px solid var(--line); padding: 2.2mm 2.2mm; vertical-align: top; }
+table.t thead th { background: var(--beige); font-weight: 700; text-align: left; }
+table.t tbody th { background: #fbf6f2; font-weight: 700; text-align: left; white-space: nowrap; }
+table.t.types { font-size: 9.2pt; }
+table.t.types thead th { text-align: center; }
+
+/* 価格の中身 */
+.bars { display: grid; grid-template-columns: 26mm 1fr; row-gap: 4mm; align-items: center; font-size: 10pt; }
+.bars .lab { font-weight: 700; }
+.bars .bar { display: flex; height: 11mm; border-radius: 1.5mm; overflow: hidden; font-size: 9pt; }
+.bars .bar span { display: flex; align-items: center; justify-content: center; }
+.bars .c { background: #e9ddd2; } .bars .s { background: var(--pink); } .bars .r { background: #c9b29f; color: #fff; }
+
+/* 仕組み図 */
+.chain { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.chain .node { width: 120mm; text-align: center; background: #fff; border: 1.2px solid var(--line); border-radius: 2.5mm; padding: 3mm 4mm; font-size: 11pt; }
+.chain .node b { display: block; font-family: var(--serif); font-size: 13pt; }
+.chain .node.hq { background: var(--beige); }
+.chain .arrow { font-size: 10pt; color: var(--ink-2); padding: 2mm 0; }
+.chain .arrow::before { content: "▼ "; color: var(--pink); }
+
+/* 手順図 */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.steps div { background: #fff; border: 1.2px solid var(--line); border-radius: 2.5mm; padding: 3mm; font-size: 10pt; line-height: 1.55; position: relative; }
+.steps div b { display: block; font: 600 10pt var(--serif); color: #b08876; margin-bottom: 1mm; }
+.steps div:last-child { background: var(--beige); }
+
+/* 実例 */
+.case { break-inside: avoid; margin: 6mm 0 8mm; padding: 6mm 7mm 3mm; background: #fff; border: 1px solid var(--line); border-radius: 3mm; }
+.case h4:first-child { margin-top: 0; }
+
+/* 倒産事例 */
+.facts { margin: 6mm 0; border-top: 1px solid var(--line); }
+.facts div { display: grid; grid-template-columns: 34mm 1fr; gap: 4mm; padding: 3.5mm 0; border-bottom: 1px solid var(--line); font-size: 11.5pt; line-height: 1.65; break-inside: avoid; }
+.facts b { font-family: var(--serif); }
+
+/* ---- まとめ ---- */
+.summary { background: var(--beige); border-radius: 3mm; padding: 7mm 8mm 3mm; }
+.summary ul { padding-left: 0; list-style: none; }
+.summary li { position: relative; padding-left: 7mm; margin-bottom: 3mm; }
+.summary li::before { content: "✓"; position: absolute; left: 0; color: #b08876; font-weight: 700; }
+
+/* ---- チェックリスト（白黒） ---- */
+.check-intro { font-size: 11pt; color: #333; }
+table.check { width: 100%; border-collapse: collapse; font-size: 10pt; line-height: 1.5; color: #222; background: #fff; }
+table.check th, table.check td { border: 1px solid #555; padding: 1.5mm 2mm; vertical-align: middle; }
+table.check thead th { background: #ececec; font-weight: 700; text-align: center; }
+table.check td.no { text-align: center; width: 9mm; }
+table.check td.box { text-align: center; width: 13mm; font-size: 13pt; }
+table.check td.item { font-weight: 700; width: 58mm; }
+.memo { margin-top: 6mm; border: 1px solid #555; padding: 3mm 4mm; color: #222; font-size: 10pt; font-weight: 700; }
+.memo .ln { height: 7.5mm; border-bottom: 1px dashed #999; }
+
+/* ---- コラム ---- */
+.column { break-before: page; background: var(--beige); border-radius: 3mm; padding: 9mm 9mm 3mm; font-size: 12pt; }
+.column p { margin-bottom: 4mm; }
+.column .lab { font: 500 10pt var(--sans); letter-spacing: .15em; color: #b08876; }
+.column h2 { font: 600 20pt/1.5 var(--serif); margin: 2mm 0 7mm; }
+.next { margin-top: 5mm; padding: 4mm 6mm; border: 1px solid var(--line); border-radius: 2mm; font-size: 11pt; background: #fff; }
+.next b { font-family: var(--serif); }
+.basis { margin-top: 5mm; font-size: 8.3pt; line-height: 1.6; line-height: 1.7; color: var(--ink-2); }
+.basis ul { padding-left: 4mm; }
+
+/* ---- ワークシート ---- */
+.sheet-title { break-before: page; font: 600 20pt/1.4 var(--serif); margin: 0 0 2mm; }
+.sheet-sub { font-size: 10.5pt; color: var(--ink-2); margin-bottom: 5mm; }
+table.sheet { width: 100%; border-collapse: collapse; font-size: 9.5pt; line-height: 1.5; color: #222; background: #fff; }
+table.sheet th, table.sheet td { border: 1px solid #555; padding: 2mm; vertical-align: top; }
+table.sheet thead th { background: #ececec; text-align: center; }
+table.sheet tbody th { width: 46mm; text-align: left; background: #f6f6f6; }
+table.sheet td { height: 17mm; }
+table.sheet.example td { height: auto; color: #6b4f45; font-family: var(--sans); }
+.badge { display: inline-block; font: 700 9pt var(--sans); padding: .5mm 3mm; border-radius: 1mm; background: var(--pink); margin-right: 2mm; }

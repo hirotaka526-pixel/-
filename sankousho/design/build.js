@@ -10,6 +10,7 @@ const { chromium } = require('playwright');
   const here = __dirname;
   const links = [400, 500, 700]
     .map(w => `<link rel="stylesheet" href="file://${fontDir}/@fontsource/noto-sans-jp/${w}.css">`)
+    .concat([500, 600].map(w => `<link rel="stylesheet" href="file://${fontDir}/@fontsource/noto-serif-jp/${w}.css">`))
     .join('\n');
   const html = fs.readFileSync(path.join(here, `${name}.html`), 'utf8').replace('<!--FONTS-->', links);
   const tmp = path.join(here, `.${name}.build.html`);
