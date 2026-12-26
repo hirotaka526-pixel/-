@@ -2,11 +2,11 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>リール台本 7本 印刷用(2026-12-26)</title>
+<title>リール台本 7本 印刷用(2026-12-26・表裏1枚ずつ)</title>
 <style>
   @page {
     size: A4;
-    margin: 14mm 12mm;
+    margin: 10mm 10mm;
   }
   * { box-sizing: border-box; }
   body {
@@ -35,14 +35,14 @@
     color: #fff;
     cursor: pointer;
   }
-  .toolbar span { font-size: 14px; opacity: 0.85; }
+  .toolbar span { font-size: 13px; opacity: 0.85; }
 
   .page {
     width: 210mm;
-    min-height: 273mm;
+    min-height: 277mm;
     margin: 16px auto;
     background: #fff;
-    padding: 14mm 12mm;
+    padding: 10mm;
     box-shadow: 0 0 6px rgba(0,0,0,0.2);
     page-break-after: always;
     break-after: page;
@@ -59,41 +59,50 @@
     justify-content: space-between;
     align-items: baseline;
     border-bottom: 3px solid #333;
-    padding-bottom: 6px;
-    margin-bottom: 14px;
+    padding-bottom: 5px;
+    margin-bottom: 12px;
   }
   .page-no {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
     color: #555;
   }
+  .side-tag {
+    font-size: 18px;
+    font-weight: 900;
+    color: #fff;
+    background: #333;
+    padding: 2px 14px;
+    border-radius: 4px;
+  }
+  .side-tag.ura { background: #b03a3a; }
   .page-tag {
-    font-size: 14px;
+    font-size: 13px;
     color: #888;
   }
 
   .hook {
-    font-size: 30px;
+    font-size: 40px;
     font-weight: 900;
     line-height: 1.4;
     background: #fff3cd;
-    border-left: 8px solid #e8a400;
-    padding: 12px 14px;
-    margin-bottom: 16px;
+    border-left: 10px solid #e8a400;
+    padding: 14px 16px;
+    margin-bottom: 18px;
   }
 
   .block {
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .block-label {
-    font-size: 15px;
+    font-size: 18px;
     font-weight: bold;
     color: #fff;
     background: #555;
     display: inline-block;
-    padding: 2px 10px;
+    padding: 3px 12px;
     border-radius: 4px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
   .block.mondai .block-label { background: #3b7cc9; }
   .block.honpen .block-label { background: #2f8f5b; }
@@ -102,9 +111,9 @@
   .block.cta .block-label { background: #8e3fae; }
 
   .block p {
-    font-size: 21px;
-    line-height: 1.65;
-    margin: 6px 0;
+    font-size: 27px;
+    line-height: 1.6;
+    margin: 8px 0;
   }
   .block p.num {
     font-weight: bold;
@@ -112,11 +121,18 @@
   .block p.ketsuron-text {
     font-weight: bold;
     background: #eef7ee;
-    padding: 8px 10px;
+    padding: 10px 12px;
     border-radius: 4px;
   }
 
-  .spacer { flex-grow: 1; }
+  .continue-note {
+    margin-top: auto;
+    font-size: 15px;
+    color: #999;
+    text-align: right;
+    border-top: 1px dashed #ccc;
+    padding-top: 6px;
+  }
 
   @media print {
     body { background: #fff; }
@@ -133,13 +149,13 @@
 <body>
 
 <div class="toolbar no-print">
-  <span>リール台本 7本・印刷用(2026-12-26)／表裏(両面)印刷で、各台本が1ページ(片面)に収まるように構成しています</span>
+  <span>リール台本 7本・印刷用(2026-12-26)／1本=1枚(表裏)、両面印刷してください。文字は大きめ、表裏の境目は項目の切れ目で分けてあります</span>
   <button onclick="window.print()">印刷する</button>
 </div>
 
-<!-- 1 -->
+<!-- ===== 1. 吊り戸棚なしキッチン ===== -->
 <div class="page">
-  <div class="page-head"><span class="page-no">1 / 7</span><span class="page-tag">吊り戸棚なしキッチン</span></div>
+  <div class="page-head"><span class="page-no">1 / 7</span><span class="side-tag">表</span><span class="page-tag">吊り戸棚なしキッチン</span></div>
   <div class="hook">キッチンの吊り戸棚、うちは絶対につけません</div>
   <div class="block mondai">
     <div class="block-label">問題提起</div>
@@ -149,19 +165,25 @@
     <div class="block-label">本編</div>
     <p class="num">①まず使い勝手。吊り戸棚は高い位置にあるから、重いものを上げ下げするのに苦労するし、奥のものは出しづらい。実はあまり使い勝手が良くないんだよね。</p>
     <p class="num">②次に収納。吊り戸棚をなくしても、収納は十分足りる。特に買い置きが多い人や調理器具が多い人には、その分パントリーを作って対応してるんだ。自分の間取りの収納計画、本当に大丈夫か不安な人は、プロフィールのリンクから「間取り添削」のサポートも受けられるから、気になったらチェックしてみてね。</p>
+  </div>
+  <div class="continue-note">→ つづきは裏面</div>
+</div>
+<div class="page">
+  <div class="page-head"><span class="page-no">1 / 7</span><span class="side-tag ura">裏</span><span class="page-tag">吊り戸棚なしキッチン</span></div>
+  <div class="block honpen">
+    <div class="block-label">本編(つづき)</div>
     <p class="num">③そしてもう一つ。吊り戸棚をなくすことで、キッチンに立ったままリビングまで見渡せる、開放的な間取りになるんだよね。</p>
     <p class="ketsuron-text">だから結論はこう。吊り戸棚は「あって当たり前」のものじゃなくて、使い勝手・収納計画・開放感、このバランスで選ぶものなんだ。</p>
   </div>
-  <div class="spacer"></div>
   <div class="block koudou">
     <div class="block-label">今すぐできる行動</div>
     <p>キッチンを考えるときは、今使っている調理器具の寸法と、普段の買い置きの量を一度ノートに書き出してみてね。それだけで、自分に必要な収納の量が見えてくるよ。</p>
   </div>
 </div>
 
-<!-- 2 -->
+<!-- ===== 2. 階段下の1畳書斎 ===== -->
 <div class="page">
-  <div class="page-head"><span class="page-no">2 / 7</span><span class="page-tag">階段下の1畳書斎</span></div>
+  <div class="page-head"><span class="page-no">2 / 7</span><span class="side-tag">表</span><span class="page-tag">階段下の1畳書斎</span></div>
   <div class="hook">階段下のたった1畳、こもれる書斎にした実例があります</div>
   <div class="block mondai">
     <div class="block-label">問題提起</div>
@@ -170,11 +192,17 @@
   <div class="block honpen">
     <div class="block-label">本編</div>
     <p class="num">①まず、階段下を収納じゃなくて書斎にした理由。階段下って奥行きがある空間だから、収納にすると手前にしか物が置けなくて、奥のほうは結局使われないデッドスペースになりがちなんだよね。今回は収納が他で十分足りていたから、この階段下は書斎として活用することにしたんだ。</p>
+  </div>
+  <div class="continue-note">→ つづきは裏面</div>
+</div>
+<div class="page">
+  <div class="page-head"><span class="page-no">2 / 7</span><span class="side-tag ura">裏</span><span class="page-tag">階段下の1畳書斎</span></div>
+  <div class="block honpen">
+    <div class="block-label">本編(つづき)</div>
     <p class="num">②次に、突き当たりにカウンターをつけたこと。横幅はなくても、奥行きのある一直線の動線上にカウンターを置けば、ちゃんと作業ができるスペースになる。幅は78cmあるから、普通の作業なら十分できるレベルだよ。コンセントと照明もそこに集約してるんだ。</p>
     <p class="num">③そしてもう一つ、入り口をあえて低くしたこと。床を1段上げて、階段下の斜めの天井に合わせた形にしてるから、入るときは膝をついて四つん這いで上がる形になるんだけど、この「こもってる感じ」が、むしろ落ち着ける理由になってるんだよね。</p>
     <p class="ketsuron-text">だから結論はこう。狭い・天井が低いっていう制約は、工夫次第で「こもり感」という魅力に変えられる。実はうちでは、本に囲まれた2畳の読書室を作ったこともあって、そこもすごく居心地のいいスペースになったんだ。1畳・2畳みたいな小さなスペースでも、ちゃんと設計すれば活用できるんだよね。</p>
   </div>
-  <div class="spacer"></div>
   <div class="block koudou">
     <div class="block-label">今すぐできる行動</div>
     <p>家の中で階段下や廊下の端など、使いきれていないデッドスペースがないか、一度メジャーで寸法を測ってみてね。1畳あれば、ちょっとしたこもれる場所が作れるかもしれないよ。</p>
@@ -185,9 +213,9 @@
   </div>
 </div>
 
-<!-- 3 -->
+<!-- ===== 3. 設計でこだわる寸法の差 ===== -->
 <div class="page">
-  <div class="page-head"><span class="page-no">3 / 7</span><span class="page-tag">設計でこだわる寸法の差</span></div>
+  <div class="page-head"><span class="page-no">3 / 7</span><span class="side-tag">表</span><span class="page-tag">設計でこだわる寸法の差</span></div>
   <div class="hook">一級建築士は、階段もスロープもキッチンの通路も、ミリ単位で設計しています</div>
   <div class="block mondai">
     <div class="block-label">問題提起</div>
@@ -196,11 +224,17 @@
   <div class="block honpen">
     <div class="block-label">本編</div>
     <p class="num">①まず階段。階高2820mmで15段にすると、蹴上げが188mmになるんだ。普通の階段は200mmが多いんだけど、このわずか12mmの差で、ずいぶん上がりやすくなる。踏み面は220mmくらい確保してるよ。</p>
+  </div>
+  <div class="continue-note">→ つづきは裏面</div>
+</div>
+<div class="page">
+  <div class="page-head"><span class="page-no">3 / 7</span><span class="side-tag ura">裏</span><span class="page-tag">設計でこだわる寸法の差</span></div>
+  <div class="block honpen">
+    <div class="block-label">本編(つづき)</div>
     <p class="num">②次に屋外のスロープ。将来車椅子で使うことを考えて作る人もいるけど、1人で上がるには12分の1くらいの勾配が必要で、50cm上がるのに約6mの長さがいるんだ。後ろから支えてもらえるなら8分の1、約4mでいい。長さだけじゃなくて、駐車場からスロープまでの通路幅も一緒に考えないと、かえって危ない坂道になってしまうよ。</p>
     <p class="num">③最後にキッチン。キッチン本体とカップボードの間の通路は、だいたい1mが目安なんだ。これなら引き出しを全開にしてしゃがんで取れるし、大人2人が背中合わせで作業もできる。広すぎても今度は振り向いて一歩前に出なきゃいけなくなるから、広ければいいってわけでもないんだよね。</p>
     <p class="ketsuron-text">ここで伝えたいのはこれ。どれも「ちょっとの差」に見えるけど、実際に使う動作まで想像して決められた寸法かどうかで、暮らしやすさが大きく変わるんだ。</p>
   </div>
-  <div class="spacer"></div>
   <div class="block koudou">
     <div class="block-label">今すぐできる行動</div>
     <p>家の中の気になる寸法があれば、実際にその動作を体を動かして確かめてみてね。頭で考えるより、体感で分かることが多いよ。</p>
@@ -211,9 +245,9 @@
   </div>
 </div>
 
-<!-- 4 -->
+<!-- ===== 4. ランドリールームの設計 ===== -->
 <div class="page">
-  <div class="page-head"><span class="page-no">4 / 7</span><span class="page-tag">ランドリールームの設計</span></div>
+  <div class="page-head"><span class="page-no">4 / 7</span><span class="side-tag">表</span><span class="page-tag">ランドリールームの設計</span></div>
   <div class="hook">性能の悪い家だと、洗濯の家事は一生ラクになりません</div>
   <div class="block mondai">
     <div class="block-label">問題提起</div>
@@ -222,20 +256,26 @@
   <div class="block honpen">
     <div class="block-label">本編</div>
     <p class="num">①まず室内物干し。性能のいい家なら、夜に干して朝には乾くくらいになるから、寒い夜に外に干さなくていいし、急な雨で取り込む必要もなくなるし、虫や花粉もつかないんだ。畳まなくても、バスタオルやパジャマはそのまま使えるから、家事の負担がぐっと減るよ。</p>
+  </div>
+  <div class="continue-note">→ つづきは裏面</div>
+</div>
+<div class="page">
+  <div class="page-head"><span class="page-no">4 / 7</span><span class="side-tag ura">裏</span><span class="page-tag">ランドリールームの設計</span></div>
+  <div class="block honpen">
+    <div class="block-label">本編(つづき)</div>
     <p class="num">②次に、洗面脱衣室と兼用する場合の注意点。物干しバーに洗濯物がかかったままでも、洗面台がちゃんと使える配置にしておくことが大事なんだ。そうじゃないと、使うたびに洗濯物を全部外すことになって、逆に手間が増えてしまう。物干しバーの高さは、身長プラス30cmくらい、だいたい190cmが目安だよ。</p>
     <p class="num">③そしてもう一つ。物干しバーの下、腰のあたりに空くスペースにはカウンターを作って、そこにネットで買える既製品の引き出し収納を入れてみよう。これなら造作で作り込むよりも工事費を抑えられるんだ。バスタオルやTシャツ、下着、パジャマみたいな使う頻度の高いものを直接しまえば、わざわざ別の部屋まで持っていかなくて済むんだよね。自分の家事動線、本当に効率がいいか気になる人は、プロフィールのリンクから「間取り添削」のサポートも受けられるから、チェックしてみてね。</p>
     <p class="ketsuron-text">ここで伝えたいのはこれ。ランドリールームは、ただ干す場所を作るだけじゃなくて、乾かした後の動線までセットで設計することが、家事を楽にする一番のポイントなんだ。</p>
   </div>
-  <div class="spacer"></div>
   <div class="block koudou">
     <div class="block-label">今すぐできる行動</div>
     <p>今使っている物干し竿の長さを、一度測ってみてね。それが今より長い方がいいのか、短くても足りるのか、普段の洗濯物の量と照らし合わせて考えてみると、ランドリールームの設計の参考になるよ。</p>
   </div>
 </div>
 
-<!-- 5 -->
+<!-- ===== 5. 室内ドアのメリハリ ===== -->
 <div class="page">
-  <div class="page-head"><span class="page-no">5 / 7</span><span class="page-tag">室内ドアのメリハリ</span></div>
+  <div class="page-head"><span class="page-no">5 / 7</span><span class="side-tag">表</span><span class="page-tag">室内ドアのメリハリ</span></div>
   <div class="hook">室内ドア、たった数カ所変えるだけで、毎日の暮らしが驚くほど豊かになります</div>
   <div class="block mondai">
     <div class="block-label">問題提起</div>
@@ -244,11 +284,17 @@
   <div class="block honpen">
     <div class="block-label">本編</div>
     <p class="num">①まずリビングの入り口みたいに、毎日使って毎回目に入るドア。ここだけ框ドアにしたり、上半分をガラスにしたりして、ちょっとグレードを上げてみると、それだけで毎日の暮らしが豊かになって、家に帰るたびにちょっとワクワクするようになるんだ。</p>
+  </div>
+  <div class="continue-note">→ つづきは裏面</div>
+</div>
+<div class="page">
+  <div class="page-head"><span class="page-no">5 / 7</span><span class="side-tag ura">裏</span><span class="page-tag">室内ドアのメリハリ</span></div>
+  <div class="block honpen">
+    <div class="block-label">本編(つづき)</div>
     <p class="num">②次にハイドア。垂れ壁をなくして床から天井まで1枚のドアにすると、段差が見えなくなってすっきりした空間になるんだ。ただ全部ハイドアにすると金額が上がるから、リビングの入り口とか、リビングから見える範囲だけに絞るのがポイントだよ。</p>
     <p class="num">③逆に子供部屋みたいに2階の見えにくい場所は、ドアごとに色を変えてみるのも面白い。見えないからこそ遊び心を入れられるんだよね。</p>
     <p class="ketsuron-text">室内ドア選びで考えたいのはこれ。全部同じにする必要はなくて、よく見る・よく使う場所にお金をかけて、見えない場所は遊ぶっていうメリハリが大事なんだ。ドアノブやガラスの柄みたいな細かいところまで、設計士さんとちゃんと相談して選んでいこうね。</p>
   </div>
-  <div class="spacer"></div>
   <div class="block koudou">
     <div class="block-label">今すぐできる行動</div>
     <p>一度、出来上がった図面を見ながら、実際にその中を歩いているところをイメージしてみてね。そのとき、ドアがどんなふうに見えるか、よく目に入る場所に印をつけてみよう。それだけで、どこにお金をかけるべきか優先順位が整理できるよ。</p>
@@ -259,9 +305,9 @@
   </div>
 </div>
 
-<!-- 6 -->
+<!-- ===== 6. 設備グレードの押さえどころ ===== -->
 <div class="page">
-  <div class="page-head"><span class="page-no">6 / 7</span><span class="page-tag">設備グレードの押さえどころ</span></div>
+  <div class="page-head"><span class="page-no">6 / 7</span><span class="side-tag">表</span><span class="page-tag">設備グレードの押さえどころ</span></div>
   <div class="hook">設備のグレード、キッチン・お風呂・トイレ、ここだけ押さえれば十分です</div>
   <div class="block mondai">
     <div class="block-label">問題提起</div>
@@ -270,11 +316,17 @@
   <div class="block honpen">
     <div class="block-label">本編</div>
     <p class="num">①まずキッチン。カウンターの高さが一番大事。身長÷2+5cmが目安だよ。実際に立って調理するつもりで高さをシミュレーションして決めよう。かかとのあるスリッパで微調整できるから、試してみてね。</p>
+  </div>
+  <div class="continue-note">→ つづきは裏面</div>
+</div>
+<div class="page">
+  <div class="page-head"><span class="page-no">6 / 7</span><span class="side-tag ura">裏</span><span class="page-tag">設備グレードの押さえどころ</span></div>
+  <div class="block honpen">
+    <div class="block-label">本編(つづき)</div>
     <p class="num">②次にお風呂。実は絶対必要な設備ってそんなに多くないんだ。カウンターや鏡、窓なんかは、無くても使い勝手に困らないなら、思い切って無くすのも一つの手だよ。</p>
     <p class="num">③最後にトイレ。タンクレスは30万円以上するものもあれば、タンク付きは10万円くらいからある。価格差は3倍あっても、耐久性が3倍変わるわけじゃないんだ。毎日使うものだから10年もすれば落ちない汚れも出てくるし、その時交換するくらいの気持ちで選んでもいいと思うよ。</p>
     <p class="ketsuron-text">設備選びで考えたいのはこれ。「これが便利、絶対つけて」で全部決めるんじゃなくて、予算に合わせて我慢できるところは我慢して、将来の交換も見据えて選ぶのがいいんだ。</p>
   </div>
-  <div class="spacer"></div>
   <div class="block koudou">
     <div class="block-label">今すぐできる行動</div>
     <p>今検討してる設備リストを見て、「本当に無いと困るもの」と「無くても困らないもの」を、一度分けて書き出してみてね。</p>
@@ -285,9 +337,9 @@
   </div>
 </div>
 
-<!-- 7 -->
+<!-- ===== 7. 2027年の間取りの注意点 ===== -->
 <div class="page">
-  <div class="page-head"><span class="page-no">7 / 7</span><span class="page-tag">2027年の間取りの注意点</span></div>
+  <div class="page-head"><span class="page-no">7 / 7</span><span class="side-tag">表</span><span class="page-tag">2027年の間取りの注意点</span></div>
   <div class="hook">2027年、『あれもこれも』詰め込む間取りで建てると、絶対に後悔します</div>
   <div class="block mondai">
     <div class="block-label">問題提起</div>
@@ -296,11 +348,17 @@
   <div class="block honpen">
     <div class="block-label">本編</div>
     <p class="num">①まず回遊動線。使いやすそうに聞こえるけど、実際はただの廊下なんだ。回遊するスペースの分、出入り口に建具が増えてコストアップになるし、その分収納できる面積も減ってしまう。本当に回遊が必要か、一度考えてみてほしいんだよね。</p>
+  </div>
+  <div class="continue-note">→ つづきは裏面</div>
+</div>
+<div class="page">
+  <div class="page-head"><span class="page-no">7 / 7</span><span class="side-tag ura">裏</span><span class="page-tag">2027年の間取りの注意点</span></div>
+  <div class="block honpen">
+    <div class="block-label">本編(つづき)</div>
     <p class="num">②次にファミリークローゼット。あれば便利だけど、両側に収納があって真ん中が通路になる、結局、収納のためのちょっと広い「通路」を作ってるだけなんだよね。壁面にクローゼットをつけるだけでも代用できて、面積は圧倒的に少なく済むよ。入れたいものと今持ってるものの量・種類を、一度紙に書き出してみると、本当に必要かどうかが見えてくるんだ。</p>
     <p class="num">③そしてキッチンとダイニングの横並び。料理をしながら子どもの様子も見られて配膳も楽だから、すごくいい間取りなんだけど、キッチンとダイニングテーブル、そして通路までつなげると、全長は5メートル以上になるんだ。この間口が取れる土地なのか、しっかり見極めてほしい。</p>
     <p class="ketsuron-text">間取り選びで大事なのはこれ。土地の条件や予算によって、合う間取りは変わってくる。流行ってるからって飛びつくんじゃなくて、自分たちの暮らしや価値観や予算に本当に合っているのかを、しっかりと考えていこうね。</p>
   </div>
-  <div class="spacer"></div>
   <div class="block koudou">
     <div class="block-label">今すぐできる行動</div>
     <p>気になってる間取りの要素(回遊動線・ファミクロ・横並びキッチンなど)を、一度紙に書き出して、その分の面積と建具の数を数えてみてね。</p>
